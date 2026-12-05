@@ -205,10 +205,16 @@ MonoBehaviour:
   referenceCamera: {fileID: 4554099296254276193}
   pointerScreenPos: {x: 0, y: 0}
   rayLength: 1000
-  layerMask:
+  includeLayers:
     serializedVersion: 2
     m_Bits: 64
-  didHit: 0
+  excludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  didHitInclude: 0
+  didHitExclude: 0
+  touchCount: 0
+  prevTouchCount: 0
 --- !u!1 &3522078856274764142
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,10 +357,16 @@ MonoBehaviour:
   referenceCamera: {fileID: 4554099296254276193}
   pointerScreenPos: {x: 0, y: 0}
   rayLength: 1000
-  layerMask:
+  includeLayers:
     serializedVersion: 2
     m_Bits: 64
-  didHit: 0
+  excludeLayers:
+    serializedVersion: 2
+    m_Bits: 32
+  didHitInclude: 0
+  didHitExclude: 0
+  touchCount: 0
+  prevTouchCount: 0
 --- !u!1 &4006421301727941962
 GameObject:
   m_ObjectHideFlags: 0
@@ -663,7 +675,7 @@ GameObject:
   - component: {fileID: 1200967429867271395}
   - component: {fileID: 8520219184659705438}
   m_Layer: 0
-  m_Name: EZPZ Player Flat Screen CLICK_MOVE_AND_LOOK
+  m_Name: EZPZ Player Flat Screen zCLICK_MOVE_AND_LOOK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

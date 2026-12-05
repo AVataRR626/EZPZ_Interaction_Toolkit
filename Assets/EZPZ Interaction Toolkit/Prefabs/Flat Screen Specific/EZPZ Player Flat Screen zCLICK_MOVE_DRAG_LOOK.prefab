@@ -425,8 +425,9 @@ GameObject:
   m_Component:
   - component: {fileID: 240303630011300648}
   - component: {fileID: 2812021332263917968}
+  - component: {fileID: 7809514110598665252}
   m_Layer: 0
-  m_Name: EZPZ Player Flat Screen CLICK_MOVE_DRAG_LOOK
+  m_Name: EZPZ Player Flat Screen zCLICK_MOVE_DRAG_LOOK
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -467,7 +468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TransformFollow
   subject: {fileID: 7703393499852937325}
   defaultSubjectTag: Player
-  positionSyncRate: 1
+  positionSyncRate: 0.5
   offset: {x: 0, y: 0, z: 0}
   autoSyncPosition: 1
   autoSyncRotation: 0
@@ -475,6 +476,31 @@ MonoBehaviour:
   rotationDeltaThreshold: 15
   autoSyncYRotation: 0
   yRotation: 0
+--- !u!143 &7809514110598665252
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3511076873147105785}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: -1, z: 0}
 --- !u!1 &3793821430822908572
 GameObject:
   m_ObjectHideFlags: 0
@@ -582,6 +608,8 @@ MonoBehaviour:
     m_Bits: 32
   didHitInclude: 0
   didHitExclude: 0
+  touchCount: 0
+  prevTouchCount: 0
 --- !u!1 &4934914024593599677
 GameObject:
   m_ObjectHideFlags: 0

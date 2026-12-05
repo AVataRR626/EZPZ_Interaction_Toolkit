@@ -27,9 +27,6 @@ public class TransformFollow : MonoBehaviour
     public float yRotation;
 
 
-
-
-
     private void Start()
     {
         if (subject == null)

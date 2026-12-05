@@ -10,7 +10,7 @@ using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 public class ScreenMouseToWorldTranslator : MonoBehaviour
 {
 
-    public enum ClickMode{LEFT_CLICK, RIGHT_CLICK, ONE_TOUCH, TWO_TOUCH};
+    public enum ClickMode{LEFT_CLICK, RIGHT_CLICK, ONE_TOUCH, TWO_TOUCH, ONE_TOUCH_LIFT};
 
     [Header("Primary Settings")]
    
@@ -30,6 +30,8 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
     public Mouse currentMouse;
     public bool didHitInclude = false;
     public bool didHitExclude = false;
+    public int touchCount = 0;
+    public int prevTouchCount = 0;
     RaycastHit hitInclude;
     RaycastHit hitExclude;
     Ray screenRay;
@@ -48,8 +50,9 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
     void Update()
     {
         TrackMouse();
+        TrackTouches();
 
-        if(clickMode == ClickMode.LEFT_CLICK)
+        if (clickMode == ClickMode.LEFT_CLICK)
             LeftClickPoll();
 
         if(clickMode == ClickMode.RIGHT_CLICK)
@@ -60,6 +63,11 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
 
         if(clickMode == ClickMode.TWO_TOUCH)
             TwoTouchPoll();
+
+        if (clickMode == ClickMode.ONE_TOUCH_LIFT)
+            OneTouchLiftPoll();
+
+        prevTouchCount = touchCount;
     }
 
     public void TrackMouse()
@@ -70,16 +78,22 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
         }
     }
 
+    public void TrackTouches()
+    {
+        touchCount = Touch.activeTouches.Count;
+    }
+
     public void LeftClickPoll()
     {
         if (currentMouse != null)
         {
-            if(currentMouse.leftButton.wasPressedThisFrame)
+            if(currentMouse.leftButton.wasReleasedThisFrame)
             {
-                Debug.Log("-----PRESS----");
+                Debug.Log("-----LC-CLICK----");
                 HandleRaycast();
                 onClick.Invoke();
             }
+
         }
     }
 
@@ -87,8 +101,10 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
     {
         if (currentMouse != null)
         {
-            if (currentMouse.rightButton.wasPressedThisFrame)
+            if (currentMouse.rightButton.wasReleasedThisFrame)
             {
+
+                Debug.Log("-----RC-CLICK----");
                 HandleRaycast();
                 onClick.Invoke();
             }
@@ -121,13 +137,32 @@ public class ScreenMouseToWorldTranslator : MonoBehaviour
         }
     }
 
-    public void HandleRaycast()
+    public void OneTouchLiftPoll()
     {
 
+        if (prevTouchCount == 1 && touchCount == 0)
+        {
+            Debug.Log("-----scmt ONE TOUCH RELEASE: onetouch confirmed----");
+
+            if (Touch.activeTouches[0].phase == UnityEngine.InputSystem.TouchPhase.Ended)
+            {
+                Debug.Log("-----scmt ONE TOUCH RELEASE: phase check----");
+
+                pointerScreenPos = Touch.activeTouches[1].screenPosition;
+
+                HandleRaycast();
+                onClick.Invoke();
+            }
+        }
+    }
+
+    public void HandleRaycast()
+    {
         screenRay = referenceCamera.ScreenPointToRay(pointerScreenPos);
 
         didHitInclude = Physics.Raycast(screenRay.origin, screenRay.direction, out hitInclude, rayLength, includeLayers);
         didHitExclude = Physics.Raycast(screenRay.origin, screenRay.direction, out hitExclude, rayLength, excludeLayers);
+
 
         if(!didHitExclude)
         {
