@@ -3995,6 +3995,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
       propertyPath: onPrimaryInteract.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 802577981}
@@ -4005,6 +4009,22 @@ PrefabInstance:
     - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
       propertyPath: onPrimaryInteract.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: AddEvent
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1427168059}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetAlternativeColour
       objectReference: {fileID: 0}
     - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
       propertyPath: onPrimaryInteract.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -4019,7 +4039,19 @@ PrefabInstance:
       value: click(right)
       objectReference: {fileID: 0}
     - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MaterialColourModifier, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
       propertyPath: onPrimaryInteract.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6567135404916805342, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+      propertyPath: onPrimaryInteractBackground.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8770756605339827005, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
@@ -4505,6 +4537,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5063717709403955220, guid: 394f4f12697e2874bbdd80bec582bea7, type: 3}
   m_PrefabInstance: {fileID: 1423085093}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1427168059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8002290115660612646, guid: e4fe1907fd2c0744cb9d14506e944a94, type: 3}
+  m_PrefabInstance: {fileID: 1240434793}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8ac201df11e52040a5ba82c59e97830, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1452297038 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5063717709403955231, guid: 394f4f12697e2874bbdd80bec582bea7, type: 3}
@@ -6222,7 +6265,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 240303630011300648, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.29487
+      value: 2.25
       objectReference: {fileID: 0}
     - target: {fileID: 240303630011300648, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6230,7 +6273,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 240303630011300648, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.2781
+      value: -1.92
       objectReference: {fileID: 0}
     - target: {fileID: 240303630011300648, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -6263,6 +6306,10 @@ PrefabInstance:
     - target: {fileID: 3511076873147105785, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
       propertyPath: m_Name
       value: EZPZ Player Flat Screen CLICK_MOVE_DRAG_LOOK
+      objectReference: {fileID: 0}
+    - target: {fileID: 3511076873147105785, guid: a5a00e81b392116428e586a5520f57b2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

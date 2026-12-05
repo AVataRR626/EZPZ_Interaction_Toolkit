@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 4254608026770081512}
   - component: {fileID: 4423074784061797293}
   - component: {fileID: 445100758508767651}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +214,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4093110891906737962}
   - component: {fileID: 8095848192826182827}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Click Float Destination Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7292971562471016398}
   - component: {fileID: 6372730897778921548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Click View Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -333,7 +333,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4254608026770081512}
-  - {fileID: 5587693053597057081}
   m_Father: {fileID: 7392105856335187475}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6372730897778921548
@@ -380,37 +379,6 @@ Transform:
   m_Children:
   - {fileID: 6166959051032173193}
   m_Father: {fileID: 7392105856335187475}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3037529485085558475
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5587693053597057081}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5587693053597057081
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3037529485085558475}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7292971562471016398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3064265111634603903
 GameObject:
@@ -485,7 +453,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 3967
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -646,7 +614,7 @@ GameObject:
   - component: {fileID: 318597259868184698}
   - component: {fileID: 2108127420038852077}
   - component: {fileID: 5154821911353277260}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GFX ref
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -736,7 +704,7 @@ GameObject:
   - component: {fileID: 5535006789669857360}
   - component: {fileID: 4960489443691150714}
   - component: {fileID: 5552151956055712272}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -824,7 +792,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5738237644743056439}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Destination Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}

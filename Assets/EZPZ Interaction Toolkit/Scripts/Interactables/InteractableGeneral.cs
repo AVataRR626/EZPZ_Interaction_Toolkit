@@ -7,8 +7,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 
-public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler //, , , IPointerClickHandler
+public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler //, , , IPointerClickHandler
 {
     [Header("Primary Interaction Events (in desktop mode: Mouse)")]
     [Tooltip("In desktop mode: this is for when you press your mouse button (not release)")]
@@ -88,7 +89,7 @@ public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerE
 
     public void PulseUp()
     {
-        ScalePulse p = GetComponent<ScalePulse>();
+        PushButtonPulse p = GetComponent<PushButtonPulse>();
 
         if(p != null)
         {
@@ -98,7 +99,7 @@ public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerE
 
     public void PulseDown()
     {
-        ScalePulse p = GetComponent<ScalePulse>();
+        PushButtonPulse p = GetComponent<PushButtonPulse>();
 
         if (p != null)
         {
@@ -108,7 +109,7 @@ public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerE
 
     public void Pulse()
     {
-        ScalePulse p = GetComponent<ScalePulse>();
+        PushButtonPulse p = GetComponent<PushButtonPulse>();
 
         if (p != null)
         {
@@ -183,8 +184,7 @@ public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerE
 
     public void OnPrimaryInteractBackground()
     {
-        if(eventRelay != null)
-            eventRelay.onPrimaryInteractBackground.Invoke();
+        onPrimaryInteractBackground.Invoke();
     }
 
     public void OnPrimaryInteractLiftBackground()
@@ -214,22 +214,32 @@ public class InteractableGeneral : MonoBehaviour, IPointerDownHandler, IPointerE
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        Debug.Log("OnPointerDown: " + gameObject.name);
+        //Debug.Log("----OnPointerDown:" + eventData.pointerClick.name);
         onPrimaryInteract.Invoke();
-        Pulse();
+        //ParentPulse();
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        Debug.Log("OnPointerUp: " + gameObject.name);
+        onPrimaryInteractLift.Invoke();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("OnPointerEnter: " + gameObject.name);        
+        Debug.Log("OnPointerEnter: " + gameObject.name);
+        //Debug.Log("----OnPointerEnter:" + eventData.pointerClick.name);
         onHoverEnter.Invoke();
-        PulseUp();
+        //ParentPulseUp();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         Debug.Log("OnPointerExit: " + gameObject.name);
+        //Debug.Log("----OnPointerExit:" + eventData.pointerClick.name);
         onHoverExit.Invoke();
-        PulseDown();
+        //ParentPulseDown();
     }
 
     public void OpenURL(string url)

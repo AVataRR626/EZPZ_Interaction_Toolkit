@@ -216,7 +216,7 @@ public class RaycastInteractor : MonoBehaviour
 
     public void OnFire()
     {
-        Debug.Log("OnFire");
+        //Debug.Log("OnFire");
         ForceInteract();
 
         primaryLiftFlag = false;

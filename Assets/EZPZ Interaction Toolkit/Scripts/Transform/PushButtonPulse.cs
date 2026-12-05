@@ -127,7 +127,7 @@ public class PushButtonPulse : MonoBehaviour
         pulseClock = 0;
         timeLimit = 0;
         pulseSwitch = false;
-        resetSwitch = true;
+        resetSwitch = false;
     }
 
     private void OnTransformParentChanged()
